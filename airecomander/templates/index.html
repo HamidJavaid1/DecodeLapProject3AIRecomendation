@@ -1,0 +1,89 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>AI Recommendation Engine</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+</head>
+<body>
+  <div class="ambient ambient-1"></div>
+  <div class="ambient ambient-2"></div>
+  <div class="grid-overlay"></div>
+
+  <main class="shell">
+    <section class="hero panel reveal">
+      <div class="hero-copy">
+        <div class="eyebrow">Content-Based Career Recommender</div>
+        <h1>AI Recommendation Engine</h1>
+        <p class="lede">Enter exactly three technical skills and get a ranked career fit with TF-IDF and cosine similarity, presented in a modern web interface.</p>
+
+        <div class="stat-row">
+          <div class="stat-card">
+            <span class="stat-value">{{ career_count }}</span>
+            <span class="stat-label">Career Profiles</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">{{ vocabulary_size }}</span>
+            <span class="stat-label">TF-IDF Terms</span>
+          </div>
+          <div class="stat-card">
+            <span class="stat-value">Top 3</span>
+            <span class="stat-label">Recommendations</span>
+          </div>
+        </div>
+      </div>
+
+      <div class="hero-card glass-card">
+        <div class="hero-card-badge">Live Recommendations</div>
+        <div class="input-stack">
+          <label>Skill 1<input id="skill1" type="text" placeholder="Python"></label>
+          <label>Skill 2<input id="skill2" type="text" placeholder="SQL"></label>
+          <label>Skill 3<input id="skill3" type="text" placeholder="Machine Learning"></label>
+        </div>
+        <button id="recommendButton" class="primary-button">Generate Recommendations</button>
+        <div class="hint">Tip: Use concise technology keywords for the best match.</div>
+      </div>
+    </section>
+
+    <section class="panel results-panel reveal delay-1">
+      <div class="section-heading">
+        <div>
+          <span class="eyebrow">Output</span>
+          <h2>Career Matches</h2>
+        </div>
+        <div id="statusChip" class="status-chip">Waiting for input</div>
+      </div>
+
+      <div id="loadingState" class="loading-state hidden">
+        <div class="spinner"></div>
+        <p>Analyzing skill overlap and ranking careers...</p>
+      </div>
+
+      <div id="resultSummary" class="summary-card hidden"></div>
+      <div id="recommendationGrid" class="recommendation-grid"></div>
+
+      <div class="trending-section">
+        <div class="section-heading compact">
+          <h3>Trending fallback careers</h3>
+        </div>
+        <div class="chip-row">
+          {% for career in trending_careers %}
+            <span class="career-chip">{{ career }}</span>
+          {% endfor %}
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <script>
+    window.RECOMMENDER_CONFIG = {
+      endpoint: "{{ url_for('recommend') }}"
+    };
+  </script>
+  <script src="{{ url_for('static', filename='js/app.js') }}"></script>
+</body>
+</html>

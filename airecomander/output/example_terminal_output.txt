@@ -1,0 +1,26 @@
+========================
+DATASET OVERVIEW
+========================
+Number of careers: 30
+Dataset shape: (30, 2)
+
+========================
+TF-IDF FEATURE ENGINEERING
+========================
+Vocabulary size: 184
+Matrix dimensions: (30, 184)
+
+Enter exactly 3 technical skills.
+Skill 1: Python
+Skill 2: SQL
+Skill 3: Machine Learning
+
+========================
+TOP RECOMMENDATIONS
+========================
+---
+Data Scientist
+Similarity Score: 0.4821
+Confidence: Medium
+Matching Skills: machine learning, python, sql
+Why: Because your profile contains machine learning, python, sql, which strongly overlaps with the Data Scientist skill profile.
